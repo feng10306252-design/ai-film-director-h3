@@ -1,0 +1,151 @@
+schema_version: "2.5"
+vocabulary:
+  information_layers:
+    - "SCRIPT FACT"
+    - "USER DECISION"
+    - "DIRECTOR INTERPRETATION"
+    - "VISUAL DESIGN"
+    - "PRODUCTION SOLUTION"
+    - "H3 IMPLEMENTATION"
+    - "OBSERVED RESULT"
+  asset_status:
+    - "PENDING"
+    - "GENERATING"
+    - "REVIEW"
+    - "REDO"
+    - "LOCKED"
+    - "BLOCKED"
+    - "N/A"
+  prompt_or_phase_status:
+    - "DRAFT"
+    - "NEEDS_DECISION"
+    - "READY"
+    - "BLOCKED"
+
+project:
+  title: ""
+  entry_path: "Full Project"
+  target_format: ""
+  target_duration_seconds: null
+  aspect_ratios: []
+  frame_count: null
+  frame_rate_fps: null
+
+prompt_parameter_inclusion:
+  aspect_ratio:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+  frame_count:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+  frame_rate_fps:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+  total_duration:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+
+source_of_truth:
+  primary: ""
+  type: ""
+  sha256: ""
+  checked_at: ""
+
+approved_decisions: []
+
+current_gate:
+  number: 0
+  name: "INTAKE"
+  status: "DRAFT"
+  blocking_reason: ""
+
+assets:
+  - asset_id: ""
+    asset_name_zh: ""
+    asset_version: ""
+    media_type: ""
+    purpose: ""
+    source_file: ""
+    sha256: ""
+    production_order: null
+    generation_method: ""
+    asset_generation_prompt_ref: ""
+    asset_generation_prompt_sha256: ""
+    asset_prompt_status: "DRAFT"
+    model_reference_status: "DRAFT"
+    model_reference_source_layer: ""
+    required_by_shots_or_groups: []
+    status: "PENDING"
+    rights:
+      status: "NEEDS_DECISION"
+      basis: ""
+      scope: ""
+
+asset_prompt_pack:
+  derived_from_gate_2_asset_list: ""
+  derived_from_gate_3_shot_plan: ""
+  production_book_ref: ""
+  prompt_pack_sha256: ""
+  status: "DRAFT"
+
+asset_ready_gate:
+  scope: ""
+  required_asset_ids: []
+  locked_asset_ids: []
+  unresolved_asset_ids: []
+  status: "DRAFT"
+  approved_at: ""
+  evidence: ""
+
+public_reference_package:
+  derived_from_gate_2_asset_list: ""
+  derived_from_gate_3_shot_plan: ""
+  gate_4_binding_snapshot_id: ""
+  public_asset_ids: []
+  public_counts_by_media_type: {}
+  public_reference_prompt_ref: ""
+  prompt_sha256: ""
+  status: "DRAFT"
+
+shot_prompt_groups:
+  - shot_or_group_id: ""
+    public_binding_snapshot_id: ""
+    public_prompt_sha256: ""
+    group_asset_ids: []
+    group_counts_by_media_type: {}
+    shot_group_prompt_ref: ""
+    group_prompt_sha256: ""
+    assembled_h3_generation_prompt_sha256: ""
+    composition_status: "DRAFT"
+    prompt_status: "DRAFT"
+
+h3_binding_snapshots:
+  - shot_id: ""
+    handoff_file: ""
+    handoff_sha256: ""
+    upload_group_id: ""
+    binding_status: "DRAFT"
+    checked_at: ""
+    bindings:
+      - asset_id: ""
+        upload_scope: ""
+        upload_order: null
+        h3_label: ""
+        roles: []
+
+shots: []
+
+failures: []
+
+next_action:
+  owner: ""
+  action: ""
+  evidence_required: ""

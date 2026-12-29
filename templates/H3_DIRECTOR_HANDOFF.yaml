@@ -1,0 +1,184 @@
+schema_version: "2.5"
+shot_id: ""
+mode: ""
+effective_duration_seconds: null
+
+planning_sources:
+  gate_2_asset_list_version: ""
+  gate_3_shot_plan_version: ""
+  gate_4_binding_snapshot_id: ""
+  asset_ready_gate_status: "DRAFT"
+
+target_platform:
+  name: ""
+  aspect_ratio: ""
+  delivery_variant: ""
+
+generation_parameters:
+  frame_count: null
+  frame_rate_fps: null
+
+prompt_parameter_inclusion:
+  aspect_ratio:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+  frame_count:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+  frame_rate_fps:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+  total_duration:
+    authorized: false
+    source_layer: ""
+    profiles: []
+    evidence: ""
+
+frame_anchors:
+  first:
+    asset_id: ""
+    asset_name_zh: ""
+    asset_version: ""
+    h3_label: ""
+    asset_status: "PENDING"
+    topology_status: "NEEDS_DECISION"
+    model_reference_zh:
+      content: ""
+      provides: ""
+      preserve: ""
+      excludes: ""
+      source_layer: ""
+  last:
+    asset_id: ""
+    asset_name_zh: ""
+    asset_version: ""
+    h3_label: ""
+    asset_status: "N/A"
+    topology_status: "N/A"
+    model_reference_zh:
+      content: ""
+      provides: ""
+      preserve: ""
+      excludes: ""
+      source_layer: ""
+
+reference_binding:
+  target_workflow: ""
+  upload_group_id: ""
+  composition_mode: "STANDALONE"
+  public_binding_snapshot_id: ""
+  public_binding_snapshot_sha256: ""
+  public_asset_counts:
+    image: 0
+    video: 0
+    audio: 0
+  binding_status: "NEEDS_DECISION"
+  locked_at: ""
+
+reference_assets:
+  - asset_id: ""
+    asset_name_zh: ""
+    asset_version: ""
+    sha256: ""
+    media_type: ""
+    source_file: ""
+    asset_status: "PENDING"
+    upload_scope: ""
+    upload_group_id: ""
+    upload_order: null
+    scope_order: null
+    group_local_order: null
+    ui_slot_name: ""
+    h3_label: ""
+    binding_status: "NEEDS_DECISION"
+    definition_owner: "" # PUBLIC_PREFIX | SHOT_GROUP
+    target_id: ""
+    roles: []
+    model_reference_zh:
+      content: ""
+      provides: ""
+      preserve: ""
+      excludes: ""
+      source_layer: ""
+    source_asset_id: ""
+    audio_track_binding:
+      enabled: false
+      audio_asset_id: ""
+    preserve_attributes: []
+    allowed_changes: []
+    rights:
+      status: "NEEDS_DECISION"
+      basis: ""
+      scope: ""
+    conflict_resolution: ""
+
+subject_bindings:
+  - subject_label: ""
+    subject_order: null
+    subject_name_zh: ""
+    target_id: ""
+    definition_scope: "" # PUBLIC | GROUP
+    definition_owner: "" # PUBLIC_PREFIX | SHOT_GROUP
+    model_subject_definition_zh: ""
+    source_assets:
+      - asset_id: ""
+        asset_version: ""
+        h3_label: ""
+        provides: []
+
+timeline:
+  - at_seconds: 0.0
+    visual_state: ""
+    action: ""
+    camera: ""
+    sound: ""
+
+primary_action:
+  start_state: ""
+  trigger: ""
+  development: ""
+  end_state: ""
+
+camera:
+  framing: ""
+  motion_type: ""
+  amplitude: ""
+  speed: ""
+  direction_or_axis_lock: ""
+
+sound:
+  dialogue_or_lyrics: []
+  diegetic_events: []
+  overall_soundscape: ""
+  non_diegetic_music: ""
+
+continuity_locks: []
+forbidden_changes: []
+
+output:
+  user_visible_language: "zh-CN"
+  primary_profile: "h3_generation_prompt_zh"
+  delivery_shape: "STANDALONE"
+  public_reference_prompt_zh: ""
+  shot_group_prompt_zh: ""
+  assembled_h3_generation_prompt_zh: ""
+  composition:
+    public_prompt_sha256: ""
+    group_prompt_sha256: ""
+    assembled_prompt_sha256: ""
+    validation_status: "DRAFT"
+  official_adapter:
+    profile: "official_structured_en"
+    required_by_target: null
+    public_prefix_en: ""
+    shot_group_en: ""
+    assembled_prompt_sha256: ""
+    validation_status: "DRAFT"
+  target_node_profile: ""
+  prompt_status: "DRAFT"
