@@ -1,0 +1,5 @@
+integrated_multimodal_description: The target video has a 16:9 aspect ratio, 120 total frames, a 24 fps frame rate, and a total duration of 5 seconds. [Shot 1] A restrained static view shows a paper boat drifting across still water.
+
+overall_soundscape: Soft water movement in a quiet space.
+
+non_diegetic_music: N/A

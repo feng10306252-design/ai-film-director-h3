@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.5",
+  "mode": "T2VA",
+  "effective_duration_seconds": 5,
+  "target_platform": {
+    "aspect_ratio": "16:9"
+  },
+  "external_generation_parameters": {
+    "frame_count": 120,
+    "frame_rate_fps": 24
+  },
+  "prompt_parameter_inclusion": {
+    "aspect_ratio": {
+      "authorized": false,
+      "source_layer": "",
+      "evidence": "",
+      "profiles": []
+    },
+    "frame_count": {
+      "authorized": false,
+      "source_layer": "",
+      "evidence": "",
+      "profiles": []
+    },
+    "frame_rate_fps": {
+      "authorized": false,
+      "source_layer": "",
+      "evidence": "",
+      "profiles": []
+    },
+    "total_duration": {
+      "authorized": false,
+      "source_layer": "",
+      "evidence": "",
+      "profiles": []
+    }
+  }
+}
