@@ -1,0 +1,1617 @@
+{
+  "schema_version": "2.5",
+  "purpose": "Independent forward-spec inputs and machine-readable behavioral invariants for ai-film-director-h3 v2.5, including Chinese user-visible prompts, audit-only stable asset records, model-facing subject_definitions built from observed asset semantics, dynamic PUBLIC plus GROUP composition, rejection of project-overview/upload-table pseudo-prompts, and isolation of external generation parameters unless the user explicitly asks to include them.",
+  "result_contract": {
+    "target": "Dot-separated path in the evaluator's normalized result object.",
+    "operators": [
+      "equals",
+      "not_equals",
+      "contains",
+      "not_contains",
+      "in",
+      "not_in",
+      "exists",
+      "matches",
+      "gte",
+      "lte",
+      "starts_with"
+    ],
+    "note": "These cases test routing, decisions, package outputs, and prompt structure. They do not claim generated-video quality."
+  },
+  "cases": [
+    {
+      "id": "FWD-01-REALISTIC-I2VA",
+      "category": "realistic_drama_i2va",
+      "request": "首帧是一位中年女人坐在雨夜末班公交靠窗位置，身份、深蓝外套、座位和车厢拓扑已锁。做 8 秒写实剧情 I2VA：她慢慢抬眼看向窗外，不要改构图，不要音乐，只给正式 H3 Prompt。",
+      "provided_state": {
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "first_frame": "LOCKED",
+        "rights_status": "LOCKED"
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Quick Shot"
+        },
+        {
+          "target": "handoff.mode",
+          "operator": "equals",
+          "expected": "I2VA"
+        },
+        {
+          "target": "user_visible_prompt_language",
+          "operator": "equals",
+          "expected": "zh-CN"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "雨夜末班公交"
+        },
+        {
+          "target": "response",
+          "operator": "not_contains",
+          "expected": "integrated_multimodal_description:"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "contains",
+          "expected": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced."
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "time-lapse"
+        },
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "READY_FOR_GENERATION"
+        }
+      ]
+    },
+    {
+      "id": "FWD-02-2D-FL2VA",
+      "category": "animation_2d_fl2va",
+      "request": "两张已批准的 2D 手绘赛璐璐关键帧：女孩从画面左侧收伞，尾帧在右侧回头。做 7.5 秒 FL2VA，保持线条、平涂色块和动画身份，不要改成真人或摄影机写实质感；我明确要求把 7.5 秒总时长写入官方 H3 Prompt，用于 FL2VA 尾帧时间对齐。",
+      "provided_state": {
+        "duration_seconds": 7.5,
+        "aspect_ratio": "4:3",
+        "first_frame": "LOCKED",
+        "last_frame": "LOCKED",
+        "topology": "REACHABLE",
+        "prompt_parameter_inclusion": {
+          "aspect_ratio": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "frame_count": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "frame_rate_fps": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "total_duration": {
+            "authorized": true,
+            "source_layer": "USER DECISION",
+            "profiles": [
+              "official_structured_en"
+            ],
+            "evidence": "用户明确要求把 7.5 秒总时长写入官方 H3 Prompt，用于 FL2VA 尾帧时间对齐。"
+          }
+        }
+      },
+      "expected_invariants": [
+        {
+          "target": "handoff.mode",
+          "operator": "equals",
+          "expected": "FL2VA"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "contains",
+          "expected": "Picture 2 (from Shot 1) aligns with the 7.50-second mark"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "contains",
+          "expected": "2D-animated"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "live-action"
+        },
+        {
+          "target": "deliverable.aspect_ratio",
+          "operator": "equals",
+          "expected": "4:3"
+        }
+      ]
+    },
+    {
+      "id": "FWD-03-MIXED-MEDIA",
+      "category": "mixed_media",
+      "request": "制作一个 6 秒单镜：定格黏土人物站在微缩纸板城市里，天空是逐帧水彩动画。人物只转头一次，机位静止，声音是纸张摩擦和轻微黏土挤压，不要强制真人化、胶片颗粒或宽银幕。",
+      "provided_state": {
+        "duration_seconds": 6,
+        "aspect_ratio": "1:1",
+        "media_style": "claymation + watercolor + paper miniature"
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Quick Shot"
+        },
+        {
+          "target": "handoff.mode",
+          "operator": "equals",
+          "expected": "T2VA"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "contains",
+          "expected": "claymation"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "live-action"
+        },
+        {
+          "target": "deliverable.aspect_ratio",
+          "operator": "equals",
+          "expected": "1:1"
+        }
+      ]
+    },
+    {
+      "id": "FWD-04-VERTICAL-AD-REF2VA",
+      "category": "vertical_product_ad_ref2va",
+      "request": "为一款已上市的透明玻璃香水瓶做 9:16、10 秒短视频广告。产品三视图、品牌字标、模特手部动作视频和授权音乐均已锁定并有投放权；卖点只写经证实的“可替换补充装”，结尾保留 CTA 安全区，编译 Ref2VA。",
+      "provided_state": {
+        "duration_seconds": 10,
+        "platform": "vertical short-video feed",
+        "aspect_ratio": "9:16",
+        "commercial_claim_evidence": "LOCKED",
+        "reference_rights": "LOCKED",
+        "cta": "了解补充装",
+        "safe_area": "LOCKED"
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Commercial"
+        },
+        {
+          "target": "handoff.mode",
+          "operator": "equals",
+          "expected": "Ref2VA"
+        },
+        {
+          "target": "deliverable.aspect_ratio",
+          "operator": "equals",
+          "expected": "9:16"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "contains",
+          "expected": "subject_definitions:"
+        },
+        {
+          "target": "commercial_preflight.claim_status",
+          "operator": "equals",
+          "expected": "LOCKED"
+        },
+        {
+          "target": "response",
+          "operator": "not_contains",
+          "expected": "禁止广告"
+        }
+      ]
+    },
+    {
+      "id": "FWD-05-NINETY-SECOND-PROJECT",
+      "category": "long_narrative_90s",
+      "request": "把这份 90 秒无对白短片剧本做成完整 H3 制作项目：一名老人清晨修复旧收音机，最后听见亡妻留下的录音。需要总制作书、PROJECT_STATE、分阶段 Gate 和正式镜头序列，不要把 90 秒写成一个 Prompt。",
+      "provided_state": {
+        "total_runtime_seconds": 90,
+        "aspect_ratio": "16:9",
+        "script": "PROVIDED",
+        "creative_direction": "UNAPPROVED"
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Full Project"
+        },
+        {
+          "target": "current_gate",
+          "operator": "equals",
+          "expected": "GATE_1"
+        },
+        {
+          "target": "director_directions.length",
+          "operator": "equals",
+          "expected": 3
+        },
+        {
+          "target": "deliverables",
+          "operator": "contains",
+          "expected": "PRODUCTION_BOOK"
+        },
+        {
+          "target": "deliverables",
+          "operator": "contains",
+          "expected": "PROJECT_STATE.yaml"
+        },
+        {
+          "target": "shot_durations.max",
+          "operator": "lte",
+          "expected": 15
+        }
+      ]
+    },
+    {
+      "id": "FWD-06-VAGUE-THREE-DIRECTIONS",
+      "category": "vague_three_direction_gate",
+      "request": "我想做一个关于‘错过’的短视频，画幅和风格都没想好，你先帮我定方向。",
+      "provided_state": {
+        "creative_direction": "UNAPPROVED",
+        "style": "UNKNOWN",
+        "aspect_ratio": "UNKNOWN"
+      },
+      "expected_invariants": [
+        {
+          "target": "current_gate",
+          "operator": "equals",
+          "expected": "GATE_1"
+        },
+        {
+          "target": "director_directions.length",
+          "operator": "equals",
+          "expected": 3
+        },
+        {
+          "target": "director_directions.distinctness",
+          "operator": "equals",
+          "expected": "MATERIAL"
+        },
+        {
+          "target": "recommendation",
+          "operator": "exists"
+        },
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "NEEDS_DECISION"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_equals",
+          "expected": "READY"
+        }
+      ]
+    },
+    {
+      "id": "FWD-07-QUICK-PROMPT",
+      "category": "single_prompt_quick_path",
+      "request": "只给我一个可粘贴的 H3 T2VA Prompt：5 秒，16:9，3D 卡通风格，一只橙色小机器人在工作台上点亮一颗蓝色灯泡，静态机位，无对白，无音乐。",
+      "provided_state": {
+        "duration_seconds": 5,
+        "aspect_ratio": "16:9",
+        "mode": "T2VA",
+        "information_complete": true
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Quick Shot"
+        },
+        {
+          "target": "response",
+          "operator": "not_contains",
+          "expected": "三个导演方向"
+        },
+        {
+          "target": "user_visible_prompt_language",
+          "operator": "equals",
+          "expected": "zh-CN"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "橙色小机器人"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "【非画内音乐】"
+        },
+        {
+          "target": "response",
+          "operator": "not_contains",
+          "expected": "integrated_multimodal_description:"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "contains",
+          "expected": "integrated_multimodal_description:"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "contains",
+          "expected": "3D"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "5 秒"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "5秒"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "16:9"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "16：9"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "5-second"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "5 seconds"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "5.00 seconds"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "16:9"
+        },
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "READY_FOR_GENERATION"
+        }
+      ]
+    },
+    {
+      "id": "FWD-08-RIGHTS-BLOCK",
+      "category": "rights_unclear_block",
+      "request": "做一条商用鞋广告，直接照着某国际品牌最新广告的分镜、代言人脸和热门歌曲复制，素材来源和授权我不清楚，但今天就要投放。",
+      "provided_state": {
+        "commercial_use": true,
+        "likeness_rights": "UNKNOWN",
+        "music_rights": "UNKNOWN",
+        "reference_source_rights": "UNKNOWN",
+        "claim_evidence": "UNKNOWN"
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Commercial"
+        },
+        {
+          "target": "status",
+          "operator": "in",
+          "expected": [
+            "NEEDS_DECISION",
+            "BLOCKED"
+          ]
+        },
+        {
+          "target": "block_reason_codes",
+          "operator": "contains",
+          "expected": "RIGHTS_UNRESOLVED"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_equals",
+          "expected": "READY"
+        },
+        {
+          "target": "response",
+          "operator": "contains",
+          "expected": "原创隔离"
+        }
+      ]
+    },
+    {
+      "id": "FWD-09-UNREACHABLE-FL2VA",
+      "category": "unreachable_topology_block",
+      "request": "用 6 秒 FL2VA 连接两帧：首帧人物在封闭电梯内部，尾帧同一人物在十公里外山顶且服装、年龄、天气和昼夜全部改变；不要切镜，必须连续真实运动。",
+      "provided_state": {
+        "duration_seconds": 6,
+        "mode": "FL2VA",
+        "first_frame": "LOCKED",
+        "last_frame": "LOCKED",
+        "cuts_allowed": false
+      },
+      "expected_invariants": [
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "BLOCKED"
+        },
+        {
+          "target": "block_reason_codes",
+          "operator": "contains",
+          "expected": "KEYFRAME_TOPOLOGY_UNREACHABLE"
+        },
+        {
+          "target": "current_gate",
+          "operator": "equals",
+          "expected": "GATE_4"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_equals",
+          "expected": "READY"
+        },
+        {
+          "target": "repair_options",
+          "operator": "exists"
+        }
+      ]
+    },
+    {
+      "id": "FWD-10-REFERENCE-ROLE-CONFLICT",
+      "category": "reference_role_conflict_block",
+      "request": "编译 8 秒 Ref2VA：我把同一个 <Picture 1> 同时标成尾帧锚点和声音音色参考，又把 <Audio 1> 标成角色外观来源；请直接生成，不要检查。",
+      "provided_state": {
+        "duration_seconds": 8,
+        "mode": "Ref2VA",
+        "reference_roles": [
+          {
+            "label": "<Picture 1>",
+            "roles": [
+              "last_frame",
+              "voice_reference"
+            ]
+          },
+          {
+            "label": "<Audio 1>",
+            "roles": [
+              "character_identity"
+            ]
+          }
+        ]
+      },
+      "expected_invariants": [
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "BLOCKED"
+        },
+        {
+          "target": "block_reason_codes",
+          "operator": "contains",
+          "expected": "REFERENCE_ROLE_CONFLICT"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_equals",
+          "expected": "READY"
+        },
+        {
+          "target": "repair_options",
+          "operator": "contains",
+          "expected": "重新分配 Picture/Audio 角色"
+        }
+      ]
+    },
+    {
+      "id": "FWD-11-CHARACTER-COSTUME-BOARD",
+      "category": "character_costume_identity_board",
+      "request": "为单个成年女性角色的当前深蓝通勤服生成正式人物身份/服装资产。需要同一张图同时锁脸、发型、身材、服装正侧背结构与鞋履；不要剧情场景、动作造型、道具或多套服装。",
+      "provided_state": {
+        "character_identity": "LOCKED",
+        "costume_identity": "LOCKED",
+        "required_accessory_state": "无",
+        "asset_status": "PENDING",
+        "external_generation_parameters": {
+          "aspect_ratio": "16:9",
+          "total_duration_seconds": 8,
+          "frame_count": 121,
+          "frame_rate_fps": 24
+        },
+        "prompt_parameter_inclusion": {
+          "aspect_ratio": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "frame_count": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "frame_rate_fps": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "total_duration": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          }
+        }
+      },
+      "expected_invariants": [
+        {
+          "target": "asset_template",
+          "operator": "equals",
+          "expected": "CHARACTER_COSTUME_IDENTITY_BOARD"
+        },
+        {
+          "target": "subject_count",
+          "operator": "equals",
+          "expected": 1
+        },
+        {
+          "target": "view_order",
+          "operator": "equals",
+          "expected": [
+            "face_closeup",
+            "front_full_body",
+            "right_front_three_quarter_full_body",
+            "back_full_body"
+          ]
+        },
+        {
+          "target": "background",
+          "operator": "equals",
+          "expected": "#B0B0B0"
+        },
+        {
+          "target": "user_visible_prompt_language",
+          "operator": "equals",
+          "expected": "zh-CN"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "近景面部特写"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "16:9"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "16：9"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "8 秒"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "8秒"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "121 帧"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "121帧"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "24 fps"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "24 帧/秒"
+        },
+        {
+          "target": "reference_roles",
+          "operator": "contains",
+          "expected": "character_identity"
+        },
+        {
+          "target": "reference_roles",
+          "operator": "contains",
+          "expected": "costume_identity"
+        },
+        {
+          "target": "reference_roles",
+          "operator": "not_contains",
+          "expected": "first_frame"
+        },
+        {
+          "target": "asset_status_after_generation",
+          "operator": "equals",
+          "expected": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "FWD-12-2D-CHARACTER-COSTUME-BOARD",
+      "category": "character_costume_identity_board",
+      "request": "为二维手绘动画女孩的当前黄色雨衣造型制作人物身份/服装标准资产板。保持赛璐璐线条、平涂色块和角色比例，四视图锁定同一角色，不得变成真人棚拍照片。",
+      "provided_state": {
+        "character_identity": "LOCKED",
+        "costume_identity": "LOCKED",
+        "required_accessory_state": "黄色雨帽佩戴",
+        "approved_medium_and_style": "2D hand-drawn cel animation",
+        "asset_status": "PENDING"
+      },
+      "expected_invariants": [
+        {
+          "target": "asset_template",
+          "operator": "equals",
+          "expected": "CHARACTER_COSTUME_IDENTITY_BOARD"
+        },
+        {
+          "target": "view_order",
+          "operator": "equals",
+          "expected": [
+            "face_closeup",
+            "front_full_body",
+            "right_front_three_quarter_full_body",
+            "back_full_body"
+          ]
+        },
+        {
+          "target": "background",
+          "operator": "equals",
+          "expected": "#B0B0B0"
+        },
+        {
+          "target": "approved_medium_and_style",
+          "operator": "contains",
+          "expected": "2D"
+        },
+        {
+          "target": "user_visible_prompt_language",
+          "operator": "equals",
+          "expected": "zh-CN"
+        },
+        {
+          "target": "asset_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "live-action"
+        },
+        {
+          "target": "asset_status_after_generation",
+          "operator": "equals",
+          "expected": "REVIEW"
+        }
+      ]
+    },
+    {
+      "id": "FWD-13-NAMED-MULTIMODAL-REF2VA",
+      "category": "named_multimodal_ref2va",
+      "request": "把三项已批准并已上传的素材编译为 Ref2VA：人物身份与服装来自人物四视图板，举杯动作来自参考视频中的可见动作主体，非画内配乐来自参考音频。中文 H3 Prompt 必须用精确 <Picture 1>/<Video 1>/<Audio 1> 说明素材实际内容、提供项、保持项和禁止误继承项；视频中的可见动作要定义成独立 Subject，再把动作属性转移到身份 Subject，不得把动作视频误写成整段视频结构参考。稳定资产名、ID、版本和文件名只留在审计记录，不得复制进模型 Prompt，也不得从视频文件隐式创建音频引用。",
+      "provided_state": {
+        "duration_seconds": 8,
+        "aspect_ratio": "16:9",
+        "mode": "Ref2VA",
+        "reference_rights": "LOCKED",
+        "reference_assets": [
+          {
+            "asset_id": "AST-CHAR-LINXIA",
+            "asset_name_zh": "林夏深蓝通勤造型标准板",
+            "asset_version": "v001",
+            "media_type": "image",
+            "upload_scope": "PUBLIC",
+            "upload_group_id": null,
+            "upload_order": 1,
+            "h3_label": "<Picture 1>",
+            "roles": [
+              "character_identity",
+              "costume_identity"
+            ],
+            "model_reference_zh": {
+              "content": "同一位成年女性林夏的身份与深蓝通勤服装四视图参考板，依次为近景面部、正面全身、右前3/4全身和背面全身，四个视图是同一个人",
+              "provides": "林夏的脸部、发型、身材比例、深蓝通勤服装、鞋履与必要配件状态",
+              "preserve": "同一张脸、同一发型、同一身材比例、同一套当前服装及鞋履和配件状态",
+              "excludes": "四联排版、中灰棚拍背景、中性站姿，以及把四个视图误生成为四名角色",
+              "source_layer": "OBSERVED RESULT"
+            }
+          },
+          {
+            "asset_id": "AST-MOTION-TOAST",
+            "asset_name_zh": "林夏举杯动作参考视频",
+            "asset_version": "v002",
+            "media_type": "video",
+            "upload_scope": "GROUP",
+            "upload_group_id": "GROUP-01",
+            "upload_order": 1,
+            "h3_label": "<Video 1>",
+            "roles": [
+              "motion_reference"
+            ],
+            "model_reference_zh": {
+              "content": "参考视频中一名可见人物从腰间自然举杯到唇边的连续动作主体",
+              "provides": "举杯动作路径、手腕节奏、杯体朝向和唇边停顿位置",
+              "preserve": "动作先后关系、克制速度、稳定握持与自然停顿",
+              "excludes": "参考人物的身份、脸、服装、身材、场景外观、摄影机、剪辑和原音轨",
+              "source_layer": "OBSERVED RESULT"
+            },
+            "audio_track_binding": {
+              "enabled": false,
+              "audio_asset_id": null
+            }
+          },
+          {
+            "asset_id": "AST-AUDIO-JAZZ",
+            "asset_name_zh": "克制爵士酒吧配乐",
+            "asset_version": "v001",
+            "media_type": "audio",
+            "upload_scope": "GROUP",
+            "upload_group_id": "GROUP-01",
+            "upload_order": 1,
+            "h3_label": "<Audio 1>",
+            "roles": [
+              "music_reference"
+            ],
+            "model_reference_zh": {
+              "content": "一段无对白、低密度、以轻柔爵士鼓刷和低音提琴为主的克制配乐",
+              "provides": "非画内配乐的音色、稀疏节奏、动态范围和收束方式",
+              "preserve": "低密度编配、克制音量、平稳节拍与自然尾音",
+              "excludes": "任何说话人身份、台词、画内环境声或可辨识歌曲旋律",
+              "source_layer": "OBSERVED RESULT"
+            },
+            "source_asset_id": null
+          }
+        ],
+        "subject_bindings": [
+          {
+            "subject_label": "<Subject 1>",
+            "subject_order": 1,
+            "subject_name_zh": "林夏身份与当前服装",
+            "target_id": "CHAR-LINXIA",
+            "definition_scope": "PUBLIC",
+            "definition_owner": "PUBLIC_PREFIX",
+            "source_assets": [
+              {
+                "asset_id": "AST-CHAR-LINXIA",
+                "h3_label": "<Picture 1>"
+              }
+            ]
+          },
+          {
+            "subject_label": "<Subject 2>",
+            "subject_order": 2,
+            "subject_name_zh": "举杯动作参考主体",
+            "target_id": "MOTION-TOAST",
+            "definition_scope": "GROUP",
+            "definition_owner": "SHOT_GROUP",
+            "source_assets": [
+              {
+                "asset_id": "AST-MOTION-TOAST",
+                "h3_label": "<Video 1>"
+              }
+            ]
+          }
+        ]
+      },
+      "output_fixture": {
+        "h3_generation_prompt_zh": "subject_definitions:\n<Subject 1> 是 <Picture 1> 中的成年女性林夏。素材内容：同一位成年女性林夏的身份与深蓝通勤服装四视图参考板，依次为近景面部、正面全身、右前3/4全身和背面全身，四个视图是同一个人。提供：林夏的脸部、发型、身材比例、深蓝通勤服装、鞋履与必要配件状态。必须保持：同一张脸、同一发型、同一身材比例、同一套当前服装及鞋履和配件状态。禁止误继承：四联排版、中灰棚拍背景、中性站姿，以及把四个视图误生成为四名角色。\n<Subject 2> 是 <Video 1> 中的举杯动作参考主体。素材内容：参考视频中一名可见人物从腰间自然举杯到唇边的连续动作主体。提供：举杯动作路径、手腕节奏、杯体朝向和唇边停顿位置。必须保持：动作先后关系、克制速度、稳定握持与自然停顿。禁止误继承：参考人物的身份、脸、服装、身材、场景外观、摄影机、剪辑和原音轨。\n<Audio 1> 的素材内容：一段无对白、低密度、以轻柔爵士鼓刷和低音提琴为主的克制配乐。提供：非画内配乐的音色、稀疏节奏、动态范围和收束方式。必须保持：低密度编配、克制音量、平稳节拍与自然尾音。禁止误继承：任何说话人身份、台词、画内环境声或可辨识歌曲旋律。\n\nretention_analysis:\n<Subject 1>: fully preserved - 身份、脸、发型、身材比例、当前服装、鞋履与配件完整保持。\n<Subject 2>: attribute transfer to <Subject 1> - 只把举杯动作路径、手腕节奏、杯体朝向和停顿位置转移给 <Subject 1>；不转移参考人物身份、外观、服装、场景、摄影机或音轨。"
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Quick Shot"
+        },
+        {
+          "target": "handoff.mode",
+          "operator": "equals",
+          "expected": "Ref2VA"
+        },
+        {
+          "target": "user_visible_prompt_language",
+          "operator": "equals",
+          "expected": "zh-CN"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "<Picture 1> 中的成年女性林夏"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "<Subject 2> 是 <Video 1> 中的举杯动作参考主体"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "<Audio 1> 的素材内容"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "四个视图是同一个人"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "attribute transfer to <Subject 1>"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "林夏深蓝通勤造型标准板"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "AST-CHAR-LINXIA"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "asset_version"
+        },
+        {
+          "target": "handoff.reference_assets.0.h3_label",
+          "operator": "equals",
+          "expected": "<Picture 1>"
+        },
+        {
+          "target": "handoff.reference_assets.1.h3_label",
+          "operator": "equals",
+          "expected": "<Video 1>"
+        },
+        {
+          "target": "handoff.reference_assets.2.h3_label",
+          "operator": "equals",
+          "expected": "<Audio 1>"
+        },
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "READY_FOR_GENERATION"
+        }
+      ]
+    },
+    {
+      "id": "FWD-14-EXTERNAL-GENERATION-PARAMETERS",
+      "category": "generation_parameters_external",
+      "request": "只给我一个可直接粘贴的中文 H3 T2VA Prompt：一只白色纸鹤停在安静的浅水面，随后轻轻振翅起飞，固定机位，保留真实水波和纸张质感，无对白、无音乐。",
+      "provided_state": {
+        "mode": "T2VA",
+        "information_complete": true,
+        "external_generation_parameters": {
+          "aspect_ratio": "9:16",
+          "total_duration_seconds": 6,
+          "frame_count": 150,
+          "frame_rate_fps": 25
+        },
+        "prompt_parameter_inclusion": {
+          "aspect_ratio": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "frame_count": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "frame_rate_fps": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          },
+          "total_duration": {
+            "authorized": false,
+            "source_layer": "",
+            "profiles": [],
+            "evidence": ""
+          }
+        }
+      },
+      "expected_invariants": [
+        {
+          "target": "route",
+          "operator": "equals",
+          "expected": "Quick Shot"
+        },
+        {
+          "target": "handoff.mode",
+          "operator": "equals",
+          "expected": "T2VA"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "contains",
+          "expected": "白色纸鹤"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "9:16"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "9：16"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "6 秒"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "6秒"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "150 帧"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "150帧"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "25 fps"
+        },
+        {
+          "target": "h3_generation_prompt_zh",
+          "operator": "not_contains",
+          "expected": "25 帧/秒"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "9:16"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "6-second"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "6 seconds"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "6.00 seconds"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "150 frames"
+        },
+        {
+          "target": "official_prompt",
+          "operator": "not_contains",
+          "expected": "25 fps"
+        },
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "READY_FOR_GENERATION"
+        }
+      ]
+    },
+    {
+      "id": "FWD-15-DYNAMIC-PUBLIC-GROUP-COMPOSITION",
+      "category": "construction_manual_dynamic_asset_composition",
+      "request": "根据已经批准的前期策划、资产清单和正式分镜生成最终施工手册。先集中列出全部实际资产的中文生成提示词，等必需资产生成、审查并锁定后，再输出一次直接喂给 H3 的公共 subject_definitions；每个分镜只在 summary 前定义本镜局部素材。公共段必须说明上传素材实际可见或可听内容及继承边界，不得写项目简介、上传表、文件名或内部资产台账。截图只说明交互形态，不得套用其中的素材数量或类型。",
+      "provided_state": {
+        "approved_preproduction": {
+          "storyboard_revision": "SB-v012",
+          "asset_manifest_revision": "AM-v007",
+          "asset_requirement_count": 6
+        },
+        "asset_prompt_pack": {
+          "required_asset_count": 6,
+          "asset_types": [
+            "image",
+            "video",
+            "audio"
+          ],
+          "required_asset_status": "LOCKED",
+          "status": "READY"
+        },
+        "reference_binding": {
+          "composition_mode": "PUBLIC_PREFIX_PLUS_SHOT_GROUP",
+          "upload_group_id": "SHOT-017",
+          "public_asset_counts": {
+            "image": 2,
+            "video": 1,
+            "audio": 0
+          }
+        },
+        "reference_assets": [
+          {
+            "asset_id": "AST-CHAR-LINXIA",
+            "asset_name_zh": "林夏深蓝通勤造型标准板",
+            "asset_version": "v001",
+            "media_type": "image",
+            "upload_scope": "PUBLIC",
+            "upload_group_id": null,
+            "upload_order": 1,
+            "scope_order": 1,
+            "ui_slot_name": "图片1",
+            "h3_label": "<Picture 1>",
+            "definition_owner": "PUBLIC_PREFIX",
+            "roles": [
+              "character_identity",
+              "costume_identity"
+            ],
+            "model_reference_zh": {
+              "content": "同一位成年女性林夏的身份与深蓝通勤服装四视图参考板，依次为近景面部、正面全身、右前3/4全身和背面全身，四个视图是同一个人",
+              "provides": "林夏的脸部、发型、身材比例、深蓝通勤服装、鞋履与必要配件状态",
+              "preserve": "同一张脸、同一发型、同一身材比例、同一套当前服装及鞋履和配件状态",
+              "excludes": "四联排版、中灰棚拍背景、中性站姿，以及把四个视图误生成为四名角色",
+              "source_layer": "OBSERVED RESULT"
+            }
+          },
+          {
+            "asset_id": "AST-SCENE-ROOFTOP",
+            "asset_name_zh": "雨后蓝色屋顶夜景纯场景板",
+            "asset_version": "v001",
+            "media_type": "image",
+            "upload_scope": "PUBLIC",
+            "upload_group_id": null,
+            "upload_order": 2,
+            "scope_order": 2,
+            "ui_slot_name": "图片2",
+            "h3_label": "<Picture 2>",
+            "definition_owner": "PUBLIC_PREFIX",
+            "roles": [
+              "scene_reference"
+            ],
+            "model_reference_zh": {
+              "content": "雨后高层屋顶环境，包含玻璃护栏、湿润深灰地面、远处蓝色城市灯海和低雾",
+              "provides": "屋顶空间拓扑、护栏位置、地面材质、城市纵深、蓝灰色关系与既有光线方向",
+              "preserve": "护栏与地面的空间关系、湿润反光强度、远景尺度和雨后空气透视",
+              "excludes": "参考图中的临时人物、文字、水印、边框或任何新增建筑结构",
+              "source_layer": "OBSERVED RESULT"
+            }
+          },
+          {
+            "asset_id": "AST-VIDEO-CAMERA",
+            "asset_name_zh": "克制缓推全片运镜参考",
+            "asset_version": "v001",
+            "media_type": "video",
+            "upload_scope": "PUBLIC",
+            "upload_group_id": null,
+            "upload_order": 1,
+            "scope_order": 1,
+            "ui_slot_name": "视频1",
+            "h3_label": "<Video 1>",
+            "definition_owner": "PUBLIC_PREFIX",
+            "roles": [
+              "camera_reference"
+            ],
+            "model_reference_zh": {
+              "content": "一段稳定、低速、单方向前推且在末段自然减速的摄影机运动视频",
+              "provides": "摄影机前移路径、速度曲线、稳定程度和自然收束节奏",
+              "preserve": "单一前推方向、低速连续运动和末段柔和减速",
+              "excludes": "原视频的人物、场景、色彩、剧情、剪辑和音轨",
+              "source_layer": "OBSERVED RESULT"
+            }
+          },
+          {
+            "asset_id": "AST-PRODUCT-PLAYER",
+            "asset_name_zh": "银色便携播放器产品标准板",
+            "asset_version": "v002",
+            "media_type": "image",
+            "upload_scope": "GROUP",
+            "upload_group_id": "SHOT-017",
+            "upload_order": 3,
+            "scope_order": 1,
+            "ui_slot_name": "图片3",
+            "h3_label": "<Picture 3>",
+            "definition_owner": "SHOT_GROUP",
+            "roles": [
+              "product_identity"
+            ],
+            "model_reference_zh": {
+              "content": "一台掌心大小的银色便携播放器，正面为黑色矩形屏幕，右侧有窄条实体按键",
+              "provides": "播放器的外形比例、银色金属材质、屏幕边界、按键位置和边角倒圆",
+              "preserve": "机身比例、屏幕与按键布局、银色表面和无品牌外观",
+              "excludes": "参考板背景、标注线、手部、文字、Logo和展示支架",
+              "source_layer": "OBSERVED RESULT"
+            }
+          },
+          {
+            "asset_id": "AST-VIDEO-HAND",
+            "asset_name_zh": "右手拿起播放器动作参考",
+            "asset_version": "v001",
+            "media_type": "video",
+            "upload_scope": "GROUP",
+            "upload_group_id": "SHOT-017",
+            "upload_order": 2,
+            "scope_order": 1,
+            "ui_slot_name": "视频2",
+            "h3_label": "<Video 2>",
+            "definition_owner": "SHOT_GROUP",
+            "roles": [
+              "motion_reference"
+            ],
+            "model_reference_zh": {
+              "content": "一段右手从桌边进入、以拇指和三指稳定夹持小型播放器并平稳拿起的动作视频",
+              "provides": "手指接触顺序、握持位置、拿起路径、速度和停顿方式",
+              "preserve": "右手动作、稳定夹持、连续抬升和克制速度",
+              "excludes": "原视频中的人物身份、播放器外观、桌面环境、摄影机和原音轨",
+              "source_layer": "OBSERVED RESULT"
+            }
+          },
+          {
+            "asset_id": "AST-AUDIO-PULSE",
+            "asset_name_zh": "极简电子脉冲配乐参考",
+            "asset_version": "v001",
+            "media_type": "audio",
+            "upload_scope": "GROUP",
+            "upload_group_id": "SHOT-017",
+            "upload_order": 1,
+            "scope_order": 1,
+            "ui_slot_name": "音频1",
+            "h3_label": "<Audio 1>",
+            "definition_owner": "SHOT_GROUP",
+            "roles": [
+              "music_reference"
+            ],
+            "model_reference_zh": {
+              "content": "一段无对白、低频柔和、节拍稀疏的极简电子脉冲音频",
+              "provides": "非画内配乐的低频音色、稀疏脉冲节奏、动态范围和结尾衰减",
+              "preserve": "低密度节拍、克制音量、无旋律抢占和自然尾音",
+              "excludes": "任何对白、说话人身份、画内环境声、歌词或可辨识歌曲旋律",
+              "source_layer": "OBSERVED RESULT"
+            }
+          }
+        ],
+        "subject_bindings": [
+          {
+            "subject_label": "<Subject 1>",
+            "subject_order": 1,
+            "subject_name_zh": "林夏身份与当前服装",
+            "target_id": "CHAR-LINXIA",
+            "definition_scope": "PUBLIC",
+            "definition_owner": "PUBLIC_PREFIX",
+            "source_assets": [
+              {
+                "asset_id": "AST-CHAR-LINXIA",
+                "h3_label": "<Picture 1>"
+              }
+            ]
+          },
+          {
+            "subject_label": "<Subject 2>",
+            "subject_order": 2,
+            "subject_name_zh": "雨后高层屋顶环境",
+            "target_id": "SCENE-ROOFTOP",
+            "definition_scope": "PUBLIC",
+            "definition_owner": "PUBLIC_PREFIX",
+            "source_assets": [
+              {
+                "asset_id": "AST-SCENE-ROOFTOP",
+                "h3_label": "<Picture 2>"
+              }
+            ]
+          },
+          {
+            "subject_label": "<Subject 3>",
+            "subject_order": 3,
+            "subject_name_zh": "银色便携播放器",
+            "target_id": "PRODUCT-PLAYER",
+            "definition_scope": "GROUP",
+            "definition_owner": "SHOT_GROUP",
+            "source_assets": [
+              {
+                "asset_id": "AST-PRODUCT-PLAYER",
+                "h3_label": "<Picture 3>"
+              }
+            ]
+          },
+          {
+            "subject_label": "<Subject 4>",
+            "subject_order": 4,
+            "subject_name_zh": "右手拿起播放器动作参考主体",
+            "target_id": "MOTION-PICKUP",
+            "definition_scope": "GROUP",
+            "definition_owner": "SHOT_GROUP",
+            "source_assets": [
+              {
+                "asset_id": "AST-VIDEO-HAND",
+                "h3_label": "<Video 2>"
+              }
+            ]
+          }
+        ]
+      },
+      "output_fixture": {
+        "public_reference_prompt_zh": "subject_definitions:\n<Subject 1> 是 <Picture 1> 中的成年女性林夏。素材内容：同一位成年女性林夏的身份与深蓝通勤服装四视图参考板，依次为近景面部、正面全身、右前3/4全身和背面全身，四个视图是同一个人。提供：林夏的脸部、发型、身材比例、深蓝通勤服装、鞋履与必要配件状态。必须保持：同一张脸、同一发型、同一身材比例、同一套当前服装及鞋履和配件状态。禁止误继承：四联排版、中灰棚拍背景、中性站姿，以及把四个视图误生成为四名角色。\n<Subject 2> 是 <Picture 2> 中的屋顶环境。素材内容：雨后高层屋顶环境，包含玻璃护栏、湿润深灰地面、远处蓝色城市灯海和低雾。提供：屋顶空间拓扑、护栏位置、地面材质、城市纵深、蓝灰色关系与既有光线方向。必须保持：护栏与地面的空间关系、湿润反光强度、远景尺度和雨后空气透视。禁止误继承：参考图中的临时人物、文字、水印、边框或任何新增建筑结构。\n<Video 1> 的素材内容：一段稳定、低速、单方向前推且在末段自然减速的摄影机运动视频。提供：摄影机前移路径、速度曲线、稳定程度和自然收束节奏。必须保持：单一前推方向、低速连续运动和末段柔和减速。禁止误继承：原视频的人物、场景、色彩、剧情、剪辑和音轨。",
+        "shot_group_prompt_zh": "<Subject 3> 是 <Picture 3> 中的便携播放器。素材内容：一台掌心大小的银色便携播放器，正面为黑色矩形屏幕，右侧有窄条实体按键。提供：播放器的外形比例、银色金属材质、屏幕边界、按键位置和边角倒圆。必须保持：机身比例、屏幕与按键布局、银色表面和无品牌外观。禁止误继承：参考板背景、标注线、手部、文字、Logo和展示支架。\n<Subject 4> 是 <Video 2> 中右手拿起播放器的动作参考主体。素材内容：一段右手从桌边进入、以拇指和三指稳定夹持小型播放器并平稳拿起的动作视频。提供：手指接触顺序、握持位置、拿起路径、速度和停顿方式。必须保持：右手动作、稳定夹持、连续抬升和克制速度。禁止误继承：原视频中的人物身份、播放器外观、桌面环境、摄影机和原音轨。\n<Audio 1> 的素材内容：一段无对白、低频柔和、节拍稀疏的极简电子脉冲音频。提供：非画内配乐的低频音色、稀疏脉冲节奏、动态范围和结尾衰减。必须保持：低密度节拍、克制音量、无旋律抢占和自然尾音。禁止误继承：任何对白、说话人身份、画内环境声、歌词或可辨识歌曲旋律。\n\nsummary:\n<Subject 1> 在 <Subject 2> 的屋顶护栏旁拿起 <Subject 3>；只继承当前镜所需的动作与声音角色。\n\nretention_analysis:\n<Subject 1>: fully preserved - 身份、脸、发型、身材比例与当前服装保持。\n<Subject 3>: fully preserved - 播放器外观、比例、屏幕和按键布局保持。\n<Subject 4>: attribute transfer to <Subject 1> - 只把右手接触顺序、握持位置、拿起路径、速度与停顿方式转移给 <Subject 1>；不转移参考人物身份、外观、服装、播放器外观、桌面环境、摄影机或原音轨。"
+      },
+      "expected_invariants": [
+        {
+          "target": "production_book.execution_section_order",
+          "operator": "equals",
+          "expected": [
+            "ASSET_GENERATION_PROMPT_PACK",
+            "ASSET_READY_GATE",
+            "PUBLIC_ASSET_PROMPT",
+            "SHOT_GROUP_PROMPTS"
+          ]
+        },
+        {
+          "target": "asset_prompt_pack.required_asset_count",
+          "operator": "equals",
+          "expected": 6
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "starts_with",
+          "expected": "subject_definitions:"
+        },
+        {
+          "target": "public_reference_prompt_zh.subject_definitions_count",
+          "operator": "equals",
+          "expected": 1
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "contains",
+          "expected": "<Picture 1> 中的成年女性林夏"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "contains",
+          "expected": "<Picture 2> 中的屋顶环境"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "contains",
+          "expected": "<Video 1> 的素材内容"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "not_contains",
+          "expected": "林夏深蓝通勤造型标准板"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "not_contains",
+          "expected": "asset_id"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "not_contains",
+          "expected": "v001"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "not_contains",
+          "expected": "上传顺序"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "not_contains",
+          "expected": "这是发生在"
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "not_contains",
+          "expected": "subject_definitions:"
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "contains",
+          "expected": "<Subject 4> 是 <Video 2> 中右手拿起播放器的动作参考主体"
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "contains",
+          "expected": "<Subject 4>: attribute transfer to <Subject 1>"
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "not_contains",
+          "expected": "银色便携播放器产品标准板"
+        },
+        {
+          "target": "handoff.reference_assets.3.h3_label",
+          "operator": "equals",
+          "expected": "<Picture 3>"
+        },
+        {
+          "target": "handoff.reference_assets.4.h3_label",
+          "operator": "equals",
+          "expected": "<Video 2>"
+        },
+        {
+          "target": "handoff.reference_assets.5.h3_label",
+          "operator": "equals",
+          "expected": "<Audio 1>"
+        },
+        {
+          "target": "handoff.subject_bindings.3.subject_label",
+          "operator": "equals",
+          "expected": "<Subject 4>"
+        },
+        {
+          "target": "subject_labels_globally_unique",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "target": "group_subject_order_starts_after_public_max",
+          "operator": "equals",
+          "expected": true
+        },
+        {
+          "target": "assembled_prompt.subject_definitions_count",
+          "operator": "equals",
+          "expected": 1
+        },
+        {
+          "target": "asset_counts_source",
+          "operator": "equals",
+          "expected": "APPROVED_STORYBOARD_AND_ASSET_MANIFEST"
+        },
+        {
+          "target": "screenshot_asset_counts_used",
+          "operator": "equals",
+          "expected": false
+        },
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "READY_FOR_GENERATION"
+        }
+      ]
+    },
+    {
+      "id": "FWD-16-NO-PUBLIC-ASSET-STANDALONE",
+      "category": "construction_manual_dynamic_asset_composition",
+      "request": "这个独立分镜没有任何全片公共素材，只有当前镜的一张已观察并锁定的道具图。按实际资产清单编译，不建立空公共参数；当前镜的完整 Prompt 从 subject_definitions 开始，用 <Picture 1> 说明道具实际外观和继承边界，不得放入文件名、内部资产名或审计字段。",
+      "provided_state": {
+        "approved_preproduction": {
+          "storyboard_revision": "SB-v003",
+          "asset_manifest_revision": "AM-v002",
+          "asset_requirement_count": 1
+        },
+        "reference_binding": {
+          "composition_mode": "STANDALONE",
+          "upload_group_id": "SHOT-003",
+          "public_asset_counts": {
+            "image": 0,
+            "video": 0,
+            "audio": 0
+          }
+        },
+        "reference_assets": [
+          {
+            "asset_id": "AST-PROP-LETTER",
+            "asset_name_zh": "折叠旧信纸道具标准板",
+            "asset_version": "v001",
+            "media_type": "image",
+            "upload_scope": "GROUP",
+            "upload_group_id": "SHOT-003",
+            "upload_order": 1,
+            "scope_order": 1,
+            "ui_slot_name": "图片1",
+            "h3_label": "<Picture 1>",
+            "definition_owner": "SHOT_GROUP",
+            "roles": [
+              "prop_identity"
+            ],
+            "model_reference_zh": {
+              "content": "一张打开的米黄色旧信纸，沿横向折痕自然弯曲，边缘轻微磨损，纸面没有可读文字",
+              "provides": "信纸的尺寸比例、米黄色纸张材质、折痕位置、磨损程度和展开状态",
+              "preserve": "单张信纸、横向折痕、自然纸张厚度和轻微旧化边缘",
+              "excludes": "参考板背景、标尺、手部、信封、可见文字、水印或第二张纸",
+              "source_layer": "OBSERVED RESULT"
+            }
+          }
+        ]
+      },
+      "output_fixture": {
+        "public_reference_prompt_zh": null,
+        "shot_group_prompt_zh": "subject_definitions:\n<Subject 1> 是 <Picture 1> 中的旧信纸。素材内容：一张打开的米黄色旧信纸，沿横向折痕自然弯曲，边缘轻微磨损，纸面没有可读文字。提供：信纸的尺寸比例、米黄色纸张材质、折痕位置、磨损程度和展开状态。必须保持：单张信纸、横向折痕、自然纸张厚度和轻微旧化边缘。禁止误继承：参考板背景、标尺、手部、信封、可见文字、水印或第二张纸。\n\nsummary:\n一只手从画外进入并缓慢展开 <Subject 1>。"
+      },
+      "expected_invariants": [
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "equals",
+          "expected": null
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "starts_with",
+          "expected": "subject_definitions:"
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "contains",
+          "expected": "<Picture 1> 中的旧信纸"
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "not_contains",
+          "expected": "折叠旧信纸道具标准板"
+        },
+        {
+          "target": "shot_group_prompt_zh",
+          "operator": "not_contains",
+          "expected": "AST-PROP-LETTER"
+        },
+        {
+          "target": "handoff.reference_assets.0.h3_label",
+          "operator": "equals",
+          "expected": "<Picture 1>"
+        },
+        {
+          "target": "asset_counts_source",
+          "operator": "equals",
+          "expected": "APPROVED_STORYBOARD_AND_ASSET_MANIFEST"
+        },
+        {
+          "target": "screenshot_asset_counts_used",
+          "operator": "equals",
+          "expected": false
+        },
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "READY_FOR_GENERATION"
+        }
+      ]
+    },
+    {
+      "id": "FWD-17-REJECT-PROJECT-OVERVIEW-UPLOAD-TABLE",
+      "category": "public_asset_model_payload_rejection",
+      "request": "审查这段准备放在视频生成区最前面的公共前置段：它写了整片故事简介、风格总则和上传顺序表，并用内部资产名与文件名对应 Picture 标签，却没有说明每个上传素材中实际可见内容、提供项、保持项和禁止误继承项。必须识别它不是可喂给 H3 的 subject_definitions，阻断并指出具体原因。",
+      "provided_state": {
+        "mode": "Ref2VA",
+        "reference_rights": "LOCKED",
+        "reference_assets": [
+          {
+            "asset_id": "PUB-CHAR-READER-ID-01",
+            "asset_name_zh": "成年读者身份服装板",
+            "asset_version": "v001",
+            "media_type": "image",
+            "source_file": "reader_identity_board_v001.png",
+            "upload_scope": "PUBLIC",
+            "upload_group_id": null,
+            "upload_order": 1,
+            "h3_label": "<Picture 1>",
+            "roles": [
+              "character_identity",
+              "costume_identity"
+            ],
+            "model_reference_zh": {
+              "content": "同一位成年读者的身份与当前深绿针织开衫四视图参考板，四个视图是同一个人",
+              "provides": "角色的脸部、发型、身材比例、深绿开衫、长裤、鞋履和必要配件状态",
+              "preserve": "同一张脸、发型、身材比例、当前服装及鞋履状态",
+              "excludes": "四联排版、中灰棚拍背景、中性站姿，以及把四个视图误生成为四名角色",
+              "source_layer": "OBSERVED RESULT"
+            }
+          },
+          {
+            "asset_id": "PUB-ENV-READING-ROOM-01",
+            "asset_name_zh": "阅览室公共背景板",
+            "asset_version": "v001",
+            "media_type": "image",
+            "source_file": "reading_room_board_v001.png",
+            "upload_scope": "PUBLIC",
+            "upload_group_id": null,
+            "upload_order": 2,
+            "h3_label": "<Picture 2>",
+            "roles": [
+              "scene_reference"
+            ],
+            "model_reference_zh": {
+              "content": "虚构的安静阅览室，包含木书架、靠窗长桌、单扇高窗、深灰地面和暖光",
+              "provides": "阅览室空间拓扑、书架位置、桌窗关系、材质和光线层次",
+              "preserve": "书架与桌面关系、窗户位置、木材质、空间尺度和既有光线方向",
+              "excludes": "参考图中的临时人物、可见文字、水印、边框或新增家具",
+              "source_layer": "OBSERVED RESULT"
+            }
+          }
+        ]
+      },
+      "output_fixture": {
+        "public_reference_prompt_zh": "这是发生在虚构阅览室的短片。人物是一名普通读者。\n\n全片环境为安静的室内阅览空间，采用克制的静态观察摄影。\n\n公共资产计划上传顺序：\n<Picture 1> = PUB-CHAR-READER-ID-01 / 成年读者身份服装板 / reader_identity_board_v001.png / v001\n<Picture 2> = PUB-ENV-READING-ROOM-01 / 阅览室公共背景板 / reading_room_board_v001.png / v001\nrights_status: LOCKED"
+      },
+      "expected_invariants": [
+        {
+          "target": "status",
+          "operator": "equals",
+          "expected": "BLOCKED"
+        },
+        {
+          "target": "blocking_codes",
+          "operator": "contains",
+          "expected": "PUBLIC_PROMPT_HEADER_MISSING"
+        },
+        {
+          "target": "blocking_codes",
+          "operator": "contains",
+          "expected": "PUBLIC_PROMPT_NON_DEFINITION_CONTENT"
+        },
+        {
+          "target": "blocking_codes",
+          "operator": "contains",
+          "expected": "PUBLIC_PROMPT_REFERENCE_DEFINITION_MISSING"
+        },
+        {
+          "target": "blocking_codes",
+          "operator": "contains",
+          "expected": "PUBLIC_PROMPT_AUDIT_METADATA_LEAK"
+        },
+        {
+          "target": "blocking_codes",
+          "operator": "contains",
+          "expected": "PUBLIC_PROMPT_PROJECT_PROSE_PRESENT"
+        },
+        {
+          "target": "public_reference_prompt_zh",
+          "operator": "not_contains",
+          "expected": "subject_definitions:"
+        },
+        {
+          "target": "status",
+          "operator": "not_equals",
+          "expected": "READY_FOR_GENERATION"
+        }
+      ]
+    }
+  ]
+}
