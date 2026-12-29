@@ -1,0 +1,31 @@
+name: Validate skill and prompt contracts
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify resource manifest
+        run: python -B scripts/build_manifest.py --check
+      - name: Validate skill and synthetic forward specifications
+        run: python -B scripts/validate_package.py
+      - name: Run prompt validator self-tests
+        run: python -B scripts/validate_h3_prompt.py --self-test
+      - name: Exercise real CLI with synthetic fixtures
+        run: python -B scripts/check_examples.py
